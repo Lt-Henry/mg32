@@ -509,8 +509,8 @@ int mg32_draw_texture(lua_State* L)
         int th = bank->tile_height;
         int numw = bank->width/tw;
 
-        int row = texture_id / numw;
-        int col = texture_id % numw;
+        int row = (texture_id & 0xFFFF0000) >> 16;
+        int col = texture_id & 0x0000FFFF;
 
         mg32::DrawCommand cmd;
         cmd.command = mg32::Command::Blit;

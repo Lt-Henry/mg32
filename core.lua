@@ -529,13 +529,17 @@ end
 
 function draw_text(txt,x,y,z,bank)
     w,h,tw,th = get_bank_info(bank)
+    nw = w // tw
+    nh = h // th
 
     for n = 1, #txt do
         c = txt:byte(n)
 
         if (c>31 and c<127) then
             c = c - 32
-            mg32_draw_texture(bank,c,x,y,z)
+            tx = c % nw
+            ty = c // nw
+            mg32_draw_texture(bank,tile(tx,ty),x,y,z)
         end
         x = x + tw
     end
@@ -610,4 +614,8 @@ end
 
 function get_camera()
     return _camera.x,_camera.y
+end
+
+function tile(x, y)
+    return x | (y << 16)
 end
