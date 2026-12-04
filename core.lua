@@ -317,8 +317,8 @@ function create_box(a)
 end
 
 function create_circle(a)
-if not a then
-    a = me
+    if not a then
+        a = me
     end
 
     local w,h,tw,th = get_bank_info(a.bank)
@@ -618,4 +618,11 @@ end
 
 function tile(x, y)
     return x | (y << 16)
+end
+
+function move(vx,vy)
+    local dx = me.ticks * vx / 1000
+    local dy = me.ticks * vy / 1000
+    me.x = me.x + dx
+    me.y = me.y + dy
 end
