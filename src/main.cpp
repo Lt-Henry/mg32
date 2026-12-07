@@ -535,7 +535,7 @@ int mg32_draw_texture(lua_State* L)
 
         mg32::DrawCommand* op = &commands.data()[size-1];
 
-        if (last!=nullptr and last->z == z) {
+        if (size > 1 and last!=nullptr and last->z == z) {
             last->right = op;
             last = op;
         }

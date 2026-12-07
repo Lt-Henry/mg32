@@ -86,6 +86,8 @@ F_HORIZONTAL_AND_VERTICAL = 3
 Z_TOP = 256
 Z_BOTTOM = -256
 
+A_LOOP = 1
+
 me = nil
 _process = {}
 _process_frame = {}
@@ -184,6 +186,8 @@ function frame()
         mg32_end_frame()
 
     else
+        _animation_update()
+
         coroutine.yield()
     end
 end
@@ -221,6 +225,16 @@ function create(p,...)
         radius = 0,
         width = 0,
         height = 0,
+
+        animation = {
+            active = false,
+            clock = 0,
+            time = 0,
+            start = 0,
+            count = 0,
+            row = 0,
+            options = 0
+        },
 
         ticks= 0
 
@@ -625,4 +639,43 @@ function move(vx,vy)
     local dy = me.ticks * vy / 1000
     me.x = me.x + dx
     me.y = me.y + dy
+end
+
+function animation(start,count,row,time,options)
+    me.animation.start = start
+    me.animation.row = row
+    me.animation.count = count
+    me.animation.time = time
+    me.animation.options = options
+    me.animation.clock = 0
+    me.animation.active = true
+end
+
+function animation_stop()
+    me.animation.active = false
+end
+
+function _animation_update()
+    if not me.animation.active then
+        return
+    end
+
+    me.animation.clock = me.animation.clock + me.ticks
+
+    local ftime = me.animation.time // me.animation.count
+    local keyframe = me.animation.clock // ftime
+
+    if keyframe >= me.animation.count then
+
+        if me.animation.options & A_LOOP > 0 then
+            keyframe = 0
+            me.animation.clock = 0
+        else
+            keyframe = me.animation.count - 1
+            me.animation.clock = 0
+            me.animation.active = false
+        end
+    end
+
+    me.texture = tile(me.animation.start + keyframe, me.animation.row)
 end
