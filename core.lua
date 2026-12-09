@@ -642,13 +642,15 @@ function move(vx,vy)
 end
 
 function animation(start,count,row,time,options)
-    me.animation.start = start
-    me.animation.row = row
-    me.animation.count = count
-    me.animation.time = time
-    me.animation.options = options
-    me.animation.clock = 0
-    me.animation.active = true
+    if not me.animation.active then
+        me.animation.start = start
+        me.animation.row = row
+        me.animation.count = count
+        me.animation.time = time
+        me.animation.options = options
+        me.animation.clock = 0
+        me.animation.active = true
+    end
 end
 
 function animation_stop()
